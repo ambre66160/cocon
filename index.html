@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Planner lifestyle</title>
+  <meta name="description" content="Un tableau de bord personnel : habitudes, calendrier, hygiène, sport, lecture, tâches, Pomodoro, objectifs, journal, mood board et budget.">
+  <meta name="theme-color" content="">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="evitement" href="#page" onclick="event.preventDefault();document.getElementById('page').focus()">Aller au contenu</a>
+  <div class="cadre">
+    <aside class="cote">
+      <a class="marque" href="#accueil"><img src="icon.svg" alt="" width="32" height="32"><span>Cocon</span></a>
+      <nav id="nav" aria-label="Pages"></nav>
+      <div class="cote-bas">
+        <button type="button" class="btn principal" data-act="ajouter">Ajouter</button>
+        <button type="button" class="btn" data-act="reglages">Réglages</button>
+      </div>
+    </aside>
+    <main id="page" tabindex="-1"><noscript><p>Cette application a besoin de JavaScript pour fonctionner.</p></noscript></main>
+  </div>
+  <nav id="nav-bas" aria-label="Pages principales"></nav>
+  <dialog id="boite"></dialog>
+  <div id="message" role="status"></div>
+  <script src="js/vendor/supabase.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/chambre-plan.js" defer></script>
+  <script src="js/piece.js" defer></script>
+  <script src="js/scenes.js" defer></script>
+  <script src="js/mini-modele.js" defer></script>
+  <script src="js/mini.js" defer></script>
+  <script src="js/jauges.js" defer></script>
+  <script src="js/decors.js" defer></script>
+  <script src="js/sons.js" defer></script>
+  <script src="js/pomodoro.js" defer></script>
+  <script src="js/calendrier.js" defer></script>
+  <script src="js/views.js" defer></script>
+  <script src="js/images.js" defer></script>
+  <script src="js/synchro.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

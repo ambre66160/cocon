@@ -1,0 +1,57 @@
+/* Les objets illustrés du tableau de bord */
+/* Tuiles d'habitudes */
+.anneaux { display: flex; gap: var(--space-sm); } @media (max-width: 44rem) { .anneaux { gap: var(--space-2xs); justify-content: space-between; } } .anneaux span { position: relative; width: 38px; height: 38px; display: grid; place-items: center; } .anneaux svg { position: absolute; inset: 0; } .anneaux b { font-size: var(--text-xs); font-weight: 600; color: var(--color-muted); }
+.anneaux circle { fill: none; stroke: var(--color-paper-2); stroke-width: 4; } .anneaux .tour { stroke: var(--color-accent); stroke-linecap: round; } .anneaux [stroke-dasharray^="0 "] { stroke: none; } .anneaux .ici b { color: var(--color-ink); } .anneaux .ici { background: var(--taches-tint); border-radius: 50%; }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: var(--space-sm); }
+.tuile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 132px; padding: var(--space-sm); border: 0; border-radius: 18px; background: var(--tint); text-align: left; transition: scale var(--dur-short) var(--ease-snap); }
+.tuile::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--mid); transform: translateY(100%); transition: transform var(--dur-long) var(--ease-snap); }
+.tuile:hover::before { transform: translateY(86%); } .tuile[aria-checked="true"]::before { transform: none; } .tuile:active { scale: 0.97; }
+.tuile[aria-checked="true"] { color: var(--encre-fixe); }
+.tuile-haut { display: flex; align-items: center; gap: var(--space-xs); } .tuile small { color: inherit; font-weight: 600; }
+.tuile-coche { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--deep); display: grid; place-items: center; } .tuile-coche svg { width: 18px; fill: none; stroke: var(--mid); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+[aria-checked="true"] .tuile-coche { background: var(--encre-fixe); border-color: var(--encre-fixe); } [aria-checked="true"] .tuile-coche svg { opacity: 1; }
+.tuile-nom { font-weight: 600; line-height: 1.2; padding-right: 34px; overflow-wrap: anywhere; }
+.tuile > .ico { position: absolute; right: var(--space-sm); bottom: var(--space-sm); width: 26px; height: 26px; color: var(--deep); transition: transform var(--dur-long) var(--ease-spring); } .tuile[aria-checked="true"] > .ico { color: var(--encre-fixe); transform: scale(1.15) rotate(-6deg); }
+
+/* Verre d'eau */
+.c-eau { align-items: center; text-align: center; } .c-eau .carte-tete { align-self: stretch; }
+/* Deux photos du même verre, vide et plein, coupées au niveau de l'eau ; --v va de 0 à 1 */
+@property --v { syntax: "<number>"; inherits: true; initial-value: 0; }
+.bocal { --n: calc(85% - var(--v) * 76.700%); position: relative; width: 132px; aspect-ratio: 460 / 960; margin-block: auto; }
+.bocal::before { content: ""; position: absolute; inset: 90% -14% -4% 2%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--encre-fixe) 38%, transparent), transparent); }
+.bocal img { position: absolute; inset: 0; width: 100%; height: 100%; } .verre-vide { clip-path: inset(0 0 calc(100% - var(--n)) 0); } .verre-plein { clip-path: inset(var(--n) 0 0 0); }
+.bocal.sec .verre-vide { clip-path: none; } .bocal.sec .verre-plein { display: none; }
+.bocal .surface { inset: calc(var(--n) - 2.100%) 0 auto; height: 4.600%; transform: scaleX(calc(0.823 + var(--v) * 0.177)); }
+.verse .surface { animation: remous 1.3s ease-out; } @keyframes remous { 20%, 60% { transform: scaleX(calc(0.823 + var(--v) * 0.177)) rotate(1.500deg) scaleY(1.500); } 40%, 80% { transform: scaleX(calc(0.823 + var(--v) * 0.177)) rotate(-1.200deg) scaleY(0.800); } }
+.filet { position: absolute; left: calc(50% - 4px); top: -10%; width: 8px; height: 92%; border-radius: var(--radius-pill); background: linear-gradient(90deg, color-mix(in oklab, var(--soin-mid) 70%, transparent), color-mix(in oklab, var(--mur) 85%, transparent) 35%, color-mix(in oklab, var(--soin-mid) 45%, transparent) 60%, color-mix(in oklab, var(--soin-mid) 80%, transparent)); transform: scaleY(0); transform-origin: top; } .verse .filet { animation: filet 1s ease-in-out; }
+@keyframes filet { 30% { transform: scaleY(1); transform-origin: top; } 31% { transform-origin: bottom; } 75% { transform: scaleY(1); transform-origin: bottom; } to { transform: scaleY(0); transform-origin: bottom; } }
+@media (prefers-reduced-motion: reduce) { .verse .surface, .verse .filet { animation: none; } }
+.verser { display: flex; align-items: center; gap: var(--space-xs); } .btn.eau { background: var(--soin-deep); color: var(--soin-tint); box-shadow: none; align-self: center; } .btn.eau:hover:not(:disabled) { background: color-mix(in oklab, var(--soin-deep) 86%, var(--color-ink)); }
+
+/* Nuit : sommeil et respiration */
+.carte.nuit.nuit, dialog.nuit { background: linear-gradient(var(--nuit-1), var(--nuit-2)); color: var(--nuit-ink); box-shadow: none; }
+.nuit { text-align: center; } .nuit .carte-tete :is(h2, h3), .nuit .boite-tete h2 { text-align: left; }
+.cadran { position: relative; margin-block: auto; } .cadran svg { overflow: visible; } .cadran output { position: absolute; inset: auto 0 4px; font-family: var(--font-display); font-size: 2.2rem; line-height: 1; }
+.arc { fill: none; stroke: color-mix(in oklab, var(--nuit-ink) 20%, transparent); stroke-width: 7; stroke-linecap: round; } .arc.plein { stroke: var(--lune); } .arc.plein[stroke-dasharray^="0 "] { stroke: none; } .lune { filter: drop-shadow(0 0 5px color-mix(in oklab, var(--lune) 55%, transparent)); }
+input[type="range"][data-sommeil][id] { appearance: none; min-height: 44px; padding: 0; border: 0; background: none; cursor: grab; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: color-mix(in oklab, var(--nuit-ink) 28%, transparent); } input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; background: color-mix(in oklab, var(--nuit-ink) 28%, transparent); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--lune); } input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--lune); }
+.nuit :focus-visible { outline-color: var(--lune); }
+.souffle { display: grid; justify-items: center; gap: var(--space-sm); padding: var(--space-lg) 0 var(--space-md); } .corolle { position: relative; width: 260px; height: 260px; margin-bottom: var(--space-md); transform: scale(0.5); }
+.corolle img { width: 100%; height: 100%; border-radius: 50%; filter: drop-shadow(0 0 34px color-mix(in oklab, var(--lune) 55%, transparent)); } .souffle-mot { font-family: var(--font-display); font-size: 2.2rem; }
+
+/* Étagère */
+.carte.bois.bois { background: var(--bois-1); color: var(--bois-ink); box-shadow: none; } .bois .voir, .bois .rien { color: var(--bois-ink); }
+.etagere-bois { --h: 208px; display: flex; flex-wrap: wrap; column-gap: 5px; padding-inline: var(--space-md); border-radius: var(--radius-small); background: linear-gradient(color-mix(in oklab, var(--bois-3) 94%, transparent), color-mix(in oklab, var(--bois-3) 62%, transparent) calc(100% - 26px), color-mix(in oklab, var(--bois-3) 88%, transparent) calc(100% - 14px), transparent calc(100% - 14px), transparent calc(100% - 3px), color-mix(in oklab, var(--bois-3) 70%, transparent)) 0 0 / 100% var(--h), url("../media/bois.webp") 0 0 / 1100px var(--h); }
+.etagere-bois { align-items: end; }
+.etagere-bois > .face, .etagere-bois > .cadre-livres, .etagere-bois > .pot { margin-bottom: 14px; }
+.tranche { display: grid; place-items: center; flex: none; margin: 0 0 14px; padding: var(--space-md) 0; border: 0; border-radius: 4px 4px 2px 2px; background: linear-gradient(transparent 9px, color-mix(in oklab, var(--encre-fixe) 45%, transparent) 9px 10px, transparent 10px calc(100% - 13px), color-mix(in oklab, var(--encre-fixe) 45%, transparent) calc(100% - 13px) calc(100% - 12px), transparent calc(100% - 12px)), linear-gradient(90deg, color-mix(in oklab, var(--encre-fixe) 42%, transparent), transparent 24%, color-mix(in oklab, var(--mur) 30%, transparent) 42%, transparent 66%, color-mix(in oklab, var(--encre-fixe) 48%, transparent)), url("../media/livre-dos.webp") center / 100% 100% var(--b); background-blend-mode: normal, normal, multiply; box-shadow: 3px 1px 6px -1px color-mix(in oklab, var(--encre-fixe) 60%, transparent); color: var(--encre-fixe); transition: translate var(--dur-short) var(--ease-snap); }
+.tranche:hover { translate: 0 -12px; } .tranche:active { translate: 0 -4px; } .tranche span { display: block; line-height: 1.2; max-height: 100%; writing-mode: vertical-rl; font-size: var(--text-xs); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.face { height: 194px; display: flex; align-items: end; gap: var(--space-md); margin-right: var(--space-lg); } .face > button { padding: 0; border: 0; background: none; border-radius: 12px; transition: translate var(--dur-short) var(--ease-snap); } .face > button:hover { translate: 0 -5px; } .face > button:active { translate: 0 0; } .face .couv { width: 118px; } .face > div { display: grid; gap: var(--space-xs); width: 150px; padding-bottom: var(--space-sm); font-size: var(--text-sm); } .face b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; }
+.face.seule { margin-right: var(--space-sm); } .face .btn { color: var(--color-ink); }
+.pot { width: 105px; height: 148px; margin-top: calc(var(--h) - 162px); margin-inline: var(--space-md); filter: drop-shadow(5px 3px 5px color-mix(in oklab, var(--encre-fixe) 50%, transparent)); }
+.cadre-livres { width: 104px; height: 90px; margin-top: calc(var(--h) - 104px); padding: var(--space-sm) var(--space-xs); border: 5px solid var(--bois-2); border-radius: 4px; background: var(--mur); color: var(--encre-fixe); text-align: center; font-size: var(--text-xs); line-height: 1.2; } .cadre-livres b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2.2rem; line-height: 1; }
+
+.pause { margin-top: auto; display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: 1px solid color-mix(in oklab, var(--deep) 18%, transparent); }
+.priorites .ligne { min-height: 58px; } .priorites .ligne-txt { font-weight: 600; }
+@media (max-width: 44rem) { .cadre-livres { display: none; } }

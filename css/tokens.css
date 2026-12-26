@@ -1,0 +1,54 @@
+/* Toutes les couleurs, tailles et durées du site. Modifie ici pour changer l'ambiance. */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem; --text-4xl: 3.2rem;
+  --text-display: 3rem; --text-section: 1.65rem; --text-title: 1.2rem;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif; --font-body: "Figtree", system-ui, sans-serif;
+  --tracking-display: -0.01em; --display-weight: 400;
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 520ms;
+  --radius-card: 24px; --radius-stock: 14px; --radius-small: 8px; --radius-pill: 999px;
+  --container: 1240px; --gutter: 40px;
+  --z-raised: 10; --z-nav: 300; --z-toast: 500;
+
+  --color-paper: oklch(96.3% 0.014 8); --color-paper-2: oklch(93.3% 0.02 6);
+  --color-card: oklch(99.4% 0.003 10); --color-rule: oklch(90% 0.018 5); --color-edge: oklch(82% 0.03 5);
+  --color-ink: oklch(28% 0.045 350); --color-ink-2: oklch(38% 0.042 350); --color-muted: oklch(48% 0.035 350);
+  --color-accent: oklch(50% 0.14 2); --color-accent-deep: oklch(43% 0.13 2); --color-accent-ink: oklch(98% 0.01 10); --encre-fixe: oklch(28% 0.045 350);
+  --color-focus: oklch(46% 0.11 235); --color-error: oklch(48% 0.15 22); --color-scrim: oklch(29% 0.045 350 / 0.38);
+  --shadow-card: 0 1px 2px oklch(29% 0.045 350 / 0.05), 0 14px 30px -20px oklch(29% 0.045 350 / 0.25);
+  --shadow-pop: 0 24px 60px -18px oklch(29% 0.045 350 / 0.45);
+
+  /* Un domaine de vie = une teinte : fond, plein, texte */
+  --soin-tint: oklch(92.5% 0.036 232); --soin-mid: oklch(76% 0.085 235); --soin-deep: oklch(43% 0.085 240);
+  --sport-tint: oklch(92.8% 0.042 58); --sport-mid: oklch(79% 0.105 52); --sport-deep: oklch(45% 0.095 45);
+  --lecture-tint: oklch(92% 0.036 305); --lecture-mid: oklch(75% 0.09 305); --lecture-deep: oklch(44% 0.1 305);
+  --taches-tint: oklch(92.8% 0.034 8); --taches-mid: oklch(78% 0.095 8); --taches-deep: oklch(46% 0.11 10);
+  --objectifs-tint: oklch(94% 0.055 92); --objectifs-mid: oklch(83% 0.115 88); --objectifs-deep: oklch(44% 0.08 78);
+  --bien-tint: oklch(92% 0.045 152); --bien-mid: oklch(74% 0.1 155); --bien-deep: oklch(42% 0.08 160);
+  --budget-tint: oklch(92% 0.038 190); --budget-mid: oklch(73% 0.08 192); --budget-deep: oklch(42% 0.07 198);
+
+  --mood-1: oklch(68% 0.07 265); --mood-2: oklch(78% 0.06 245); --mood-3: oklch(87% 0.055 185); --mood-4: oklch(87% 0.095 115); --mood-5: oklch(86% 0.12 85);
+
+  /* Objets : bois, nuit, plante en pot */
+  --nuit-1: oklch(31% 0.06 275); --nuit-2: oklch(42% 0.06 280); --nuit-ink: oklch(95% 0.015 280); --lune: oklch(91% 0.075 92);
+  --bois-1: oklch(41% 0.05 42); --bois-2: oklch(56% 0.065 50); --bois-3: oklch(34% 0.045 40); --bois-ink: oklch(96% 0.018 60);
+  --mur: oklch(97% 0.015 60); --stem: oklch(50% 0.085 158);
+  /* La chambre : voile rosé à l'aube, halo des objets faits */
+  --voile: transparent; --voile-force: 0; --lueur: oklch(88% 0.12 80); --piece-ink: var(--encre-fixe);
+}
+.piece[data-phase="aube"] { --voile: oklch(90% 0.06 45); --voile-force: 0.5; }
+.piece[data-phase="nuit"] { --piece-ink: oklch(96% 0.015 60); }
+:root[data-theme="nuit"] {
+  color-scheme: dark;
+  --color-paper: oklch(22% 0.022 320); --color-paper-2: oklch(32% 0.028 320); --color-card: oklch(26.5% 0.026 320);
+  --color-rule: oklch(37% 0.028 320); --color-edge: oklch(45% 0.03 320);
+  --color-ink: oklch(95% 0.012 10); --color-ink-2: oklch(88% 0.014 5); --color-muted: oklch(76% 0.022 350);
+  --color-accent: oklch(80% 0.09 5); --color-accent-deep: oklch(87% 0.06 5); --color-accent-ink: oklch(25% 0.04 350);
+  --color-focus: oklch(80% 0.09 230); --color-error: oklch(78% 0.11 22); --color-scrim: oklch(12% 0.02 320 / 0.6);
+  --soin-tint: oklch(34% 0.04 240); --soin-deep: oklch(86% 0.05 235); --sport-tint: oklch(35% 0.04 50); --sport-deep: oklch(87% 0.06 55);
+  --lecture-tint: oklch(34% 0.045 305); --lecture-deep: oklch(86% 0.055 305); --taches-tint: oklch(35% 0.042 8); --taches-deep: oklch(87% 0.055 8);
+  --objectifs-tint: oklch(36% 0.04 88); --objectifs-deep: oklch(89% 0.075 90); --bien-tint: oklch(34% 0.04 155); --bien-deep: oklch(87% 0.06 152);
+  --budget-tint: oklch(34% 0.036 195); --budget-deep: oklch(87% 0.05 190);
+}

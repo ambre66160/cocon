@@ -1,0 +1,69 @@
+/* Calendrier : trois vues dans une même carte ; un rendez-vous = une étiquette de couleur qu'on attrape */
+.cal { overflow: clip; gap: var(--space-md); }
+.cal-tete { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); } .cal-tete h2 { flex: 1 1 auto; max-width: none; font-size: var(--text-3xl); }
+.cal-nav { display: flex; align-items: center; gap: var(--space-2xs); } .cal-nav .btn { align-self: center; }
+.cal-vues { display: flex; padding: var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.cal-vues button { min-height: 40px; padding-inline: var(--space-md); border: 0; border-radius: var(--radius-pill); background: none; font-weight: 600; font-size: var(--text-sm); transition: background-color var(--dur-short); } .cal-vues button:hover { background: var(--color-rule); }
+.cal-vues [aria-pressed="true"], .cal-vues [aria-pressed="true"]:hover { background: var(--color-ink); color: var(--color-paper); }
+
+/* ---- Étiquettes */
+.rdv { display: flex; align-items: baseline; gap: 0 var(--space-xs); min-width: 0; padding: var(--space-3xs) var(--space-xs); border: 0; border-radius: var(--radius-small); background: var(--mid); color: var(--txt, var(--encre-fixe)); font-size: var(--text-xs); line-height: 1.3; text-align: left; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: box-shadow var(--dur-short), filter var(--dur-short), opacity var(--dur-short); }
+.rdv:hover { filter: brightness(1.05); box-shadow: var(--shadow-card); } .rdv b { font-weight: 600; min-width: 0; }
+.rdv.etiquette { width: 100%; min-height: 24px; align-items: center; } .etiquette b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .etiquette .rdv-lieu, .rdv-h:empty { display: none; }
+.rdv.parti { opacity: 0.3; }
+/* Une tâche : contour et case, pour la distinguer d'un rendez-vous */
+.rdv.tache { align-items: center; background: var(--color-card); color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--taches-mid); } .rdv.tache:hover { background: var(--taches-tint); }
+.tache-case { flex: none; width: 11px; height: 11px; border: 1.5px solid var(--taches-deep); border-radius: 3px; } .tache.faite .tache-case { background: var(--taches-deep); } .tache.faite b { text-decoration: line-through; color: var(--color-muted); }
+.cal-points .point-tache, .rdv-quand .point-tache { background: none; border: 1.5px solid var(--taches-deep); border-radius: 3px; }
+.rdv.bloc { position: absolute; z-index: 1; top: calc(var(--a) / 1440 * 100% + 1px); left: calc(var(--c) / var(--n) * 100% + 2px); width: calc(100% / var(--n) - 4px); height: max(24px, calc(var(--d) / 1440 * 100% - 2px)); flex-direction: column; padding: var(--space-2xs) var(--space-xs); border-radius: 10px; }
+.bloc b { font-size: var(--text-sm); line-height: 1.2; overflow-wrap: anywhere; } .bloc.bref { flex-direction: row; align-items: center; padding-block: 0; } .bref b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bref .rdv-lieu, .moyen .rdv-lieu { display: none; }
+.rdv-poignee { position: absolute; inset: auto 0 0; height: 10px; cursor: ns-resize; touch-action: none; } .rdv-poignee::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 22px; height: 3px; margin-left: -11px; border-radius: 3px; background: currentColor; opacity: 0; transition: opacity var(--dur-short); } .rdv:hover .rdv-poignee::after, .rdv:focus-visible .rdv-poignee::after { opacity: 0.5; }
+.bref .rdv-poignee { height: 6px; } .bref .rdv-poignee::after { bottom: 1px; }
+.rdv.fantome { z-index: var(--z-toast); pointer-events: none; box-shadow: var(--shadow-pop); opacity: 0.95; } .fantome:not(.bloc) { position: fixed; min-height: 28px; align-items: center; rotate: 2deg; } .fantome:not(.bloc) b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rdv.fantome.bloc { z-index: 4; transition: top 90ms ease-out, height 90ms ease-out; }
+.cal-glisse, .cal-glisse * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+
+/* ---- Mois */
+.cal-noms { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); text-align: center; }
+.cal-cases { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(104px, 14dvh, 150px), auto); gap: 1px; border-radius: var(--radius-stock); overflow: hidden; background: var(--color-rule); }
+.cal-case { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: var(--space-2xs); background: var(--color-card); cursor: pointer; transition: background-color var(--dur-short); } .cal-case:hover { background: color-mix(in oklab, var(--color-paper-2) 50%, var(--color-card)); }
+.cal-case.hors { background: var(--color-paper); } .cal-case.hors .cal-num { color: var(--color-muted); }
+.cal-num { align-self: start; min-width: 30px; height: 30px; padding: 0 var(--space-2xs); border: 0; border-radius: var(--radius-pill); background: none; font-weight: 600; font-size: var(--text-sm); } .cal-num:hover { background: var(--color-rule); }
+.cal-case.ici .cal-num { background: var(--color-accent); color: var(--color-accent-ink); }
+.cal-suite { align-self: start; min-height: 24px; padding: 0 var(--space-xs); border: 0; border-radius: var(--radius-small); background: none; color: var(--color-ink-2); font-size: var(--text-xs); font-weight: 600; } .cal-suite:hover { background: var(--color-rule); }
+.cal .survole { background: color-mix(in oklab, var(--color-accent) 16%, var(--color-card)); }
+
+/* ---- Jour et semaine : 24 heures qui défilent sous des en-têtes fixes */
+.cal-defile { --marge: 56px; position: relative; height: clamp(420px, calc(100dvh - 250px), 900px); overflow-y: auto; overscroll-behavior: contain; margin-inline: calc(-1 * var(--space-xs)); }
+.cal-haut { position: sticky; z-index: 6; top: 0; background: var(--color-card); border-bottom: 1px solid var(--color-rule); }
+.cal-tetes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-left: var(--marge); }
+.cal-jour { display: grid; justify-items: center; gap: var(--space-3xs); padding: var(--space-2xs) 0 var(--space-xs); border: 0; border-radius: var(--radius-stock); background: none; font-size: var(--text-xs); color: var(--color-muted); transition: background-color var(--dur-short); } .cal-jour:hover { background: var(--color-paper-2); }
+.cal-jour b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: var(--text-md); font-weight: 600; color: var(--color-ink); }
+[data-vue="jour"] .cal-jour[aria-current] { background: var(--color-paper-2); color: var(--color-ink); } .cal-jour.ici b { background: var(--color-accent); color: var(--color-accent-ink); }
+.cal-points { display: flex; gap: 3px; height: 7px; } .cal-points i { width: 7px; height: 7px; border-radius: 50%; background: var(--mid); }
+.cal-longs { max-height: 150px; overflow-y: auto; display: grid; grid-template-columns: var(--marge) repeat(var(--cols), minmax(0, 1fr)); align-items: stretch; font-size: var(--text-xs); color: var(--color-muted); } .cal-longs > span { align-self: center; }
+.cal-long { display: grid; gap: 3px; align-content: center; min-height: 34px; padding: var(--space-2xs) 2px; border-radius: var(--radius-small); cursor: pointer; transition: background-color var(--dur-short); } .cal-long:not(.survole):hover { background: var(--color-paper-2); }
+.cal-heures { display: grid; grid-template-columns: var(--marge) repeat(var(--cols), minmax(0, 1fr)); height: calc(24 * 60px); }
+.cal-echelle { position: relative; font-size: var(--text-xs); color: var(--color-muted); } .cal-echelle span { position: absolute; top: calc(var(--a) / 1440 * 100%); right: var(--space-xs); translate: 0 -50%; }
+.cal-col { position: relative; min-width: 0; border-left: 1px solid var(--color-rule); cursor: cell; background: repeating-linear-gradient(transparent 0 59px, var(--color-rule) 59px 60px); }
+.cal-col.survole { background: repeating-linear-gradient(transparent 0 59px, var(--color-rule) 59px 60px), color-mix(in oklab, var(--color-accent) 7%, transparent); }
+.cal-maintenant { position: absolute; z-index: 3; top: calc(var(--a, 0) / 1440 * 100%); left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--color-accent); pointer-events: none; } .cal-maintenant::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: inherit; }
+
+/* ---- Fiche et couleurs */
+.rdv-fiche { display: grid; gap: var(--space-md); } .rdv-fiche h3 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; margin-bottom: calc(-1 * var(--space-xs)); } .rdv-note { white-space: pre-line; overflow-wrap: anywhere; }
+.rdv-quand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-sm); font-size: var(--text-lg); font-weight: 600; } .rdv-quand i { width: 18px; height: 18px; border-radius: 50%; background: var(--mid); }
+.teintes { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.teinte { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--mid); transition: scale var(--dur-short) var(--ease-spring); } .teinte:hover { scale: 1.1; } .teinte:active { scale: 0.94; }
+.teinte[aria-pressed="true"], .teinte:has([type=radio]:checked) { box-shadow: 0 0 0 3px var(--color-card), 0 0 0 6px var(--color-ink); } .teinte:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 8px; }
+.teintes .teinte input.teinte-champ { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.teinte-libre { display: grid; place-items: center; color: var(--txt, var(--encre-fixe)); } .teinte-libre [type=radio] { pointer-events: none; }
+.agenda { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-sm); }
+.agenda .rdv { display: grid; align-content: start; width: 100%; min-height: 72px; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); font-size: var(--text-sm); cursor: pointer; } .agenda .rdv b { font-size: var(--text-md); } .agenda .passe { opacity: 0.75; }
+
+@media (max-width: 44rem) {
+  .cal { padding: var(--space-md) var(--space-sm); } .cal-tete h2 { font-size: var(--text-2xl); } .cal-vues { flex: 1 0 100%; } .cal-vues button { flex: 1; }
+  .cal .tache-case { display: none; }
+  .cal-cases { grid-auto-rows: minmax(92px, auto); margin-inline: calc(-1 * var(--space-2xs)); } .cal-case { padding: 2px; } .cal-case .rdv { padding-inline: 3px; font-size: 0.6875rem; } .cal-case .rdv-h { display: none; } .cal-case .etiquette b { text-overflow: clip; }
+  .cal-defile { --marge: 44px; height: calc(100dvh - 300px); min-height: 380px; } [data-vue="semaine"] .bloc { padding-inline: 3px; } [data-vue="semaine"] .bloc b { font-size: 0.6875rem; } [data-vue="semaine"] .bloc .rdv-h, [data-vue="semaine"] .bloc .rdv-lieu { display: none; } [data-vue="semaine"] .cal-long .rdv { padding-inline: 3px; font-size: 0.6875rem; }
+}
+@media (pointer: coarse) { .rdv-poignee { height: 16px; } .rdv-poignee::after { opacity: 0.45; } }
